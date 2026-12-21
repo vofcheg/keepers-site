@@ -219,6 +219,10 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 .btn-gold:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .btn-gold:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.25)}
 .cta .btn-gold{animation:none}
+
+/* ---- фон карточек героев и врагов — цвет их стихии ---- */
+.hcard{border-image:url(assets/ui/frame.png) 120 / 12px / 0 stretch;background:radial-gradient(110% 130% at 0% 50%,color-mix(in srgb,var(--c) 40%,#fff8e8),#fbf2dc 72%)}
+.foe{border-image:url(assets/ui/frame.png) 120 / 10px / 0 stretch;background:radial-gradient(110% 120% at 50% 35%,color-mix(in srgb,var(--c,#a8a29a) 40%,#fff8e8),#fbf2dc 78%)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 
@@ -519,7 +523,7 @@ if(more&&mbtn&&window.SITE_DATA){
 }
 
 /* имена монстров под картинкой (как в Библиотеке) */
-document.querySelectorAll('#foes .foe').forEach(el=>{const k=(el.dataset.tip||'').split(':')[1];const f=(window.SITE_DATA&&window.SITE_DATA.foes||{})[k];if(f&&!el.querySelector('.foe-name')){const s=document.createElement('span');s.className='foe-name';s.textContent=f.name;el.appendChild(s);}});
+document.querySelectorAll('#foes .foe').forEach(el=>{const k=(el.dataset.tip||'').split(':')[1];const f=(window.SITE_DATA&&window.SITE_DATA.foes||{})[k];if(f){el.style.setProperty('--c',({fire:'#ff6a2b',ice:'#4fc3f7',nature:'#6fcf5a',earth:'#b08a64',lightning:'#ffd84a',arcane:'#b46cff',none:'#a8a29a'})[f.el]||'#a8a29a');if(!el.querySelector('.foe-name')){const s=document.createElement('span');s.className='foe-name';s.textContent=f.name;el.appendChild(s);}}});
 </script>
 </body>
 </html>
