@@ -65,12 +65,15 @@ h1 em{font-style:normal;background:linear-gradient(180deg,#ffe9ad,#e2a93d);-webk
 
 /* elements */
 .elgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.el{position:relative;padding:22px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.25s}
+.el{position:relative;display:flex;align-items:flex-end;gap:10px;padding:22px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.25s}
 .el:hover{transform:translateY(-3px);border-color:var(--c)}
 .el:before{content:'';position:absolute;inset:0;background:radial-gradient(260px 160px at 100% 0%,var(--c),transparent 70%);opacity:.22}
 .el h3{position:relative;font-family:var(--font-d);font-size:24px;color:var(--c);margin-bottom:6px}
 .el p{position:relative;font-size:14.5px;color:var(--muted)}
 .el-beats{position:relative;margin-top:14px;font-size:12.5px;letter-spacing:.06em;color:var(--gold)}
+.el-txt{position:relative;flex:1;min-width:0}
+.el-img{height:104px;width:auto;flex:0 0 auto;margin:0 -6px -4px 0;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));transition:transform .3s ease}
+.el:hover .el-img{transform:translateY(-6px) scale(1.06)}
 .beats{margin-top:22px;padding:16px 20px;border-radius:14px;border:1px solid var(--line);background:rgba(255,240,210,.03);display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
 .beats b{color:var(--gold)}
 
@@ -224,12 +227,12 @@ h1 em{background:linear-gradient(105deg,#ffe9ad 35%,#fffbe6 50%,#e2a93d 65%);bac
     <h2 class="sec-h rv">Шесть стихий — шесть способов держать оборону</h2>
     <p class="sec-p rv">У каждой стихии свой характер: огонь выжигает площади, лёд останавливает, молния бьёт цепью. Смешивайте башни — и враги не пройдут.</p>
     <div class="elgrid">
-      <div class="el rv" style="--c:#ff6a2b"><h3>Огонь</h3><p>Взрыв по площади и поджог. Горение прерывает регенерацию.</p><div class="el-beats">Бьёт: Природа</div></div>
-      <div class="el rv" style="--c:#4fc3f7"><h3>Лёд</h3><p>Замедление и заморозка. Урон по области.</p><div class="el-beats">Бьёт: Огонь</div></div>
-      <div class="el rv" style="--c:#6fcf5a"><h3>Природа</h3><p>Яд и накапливающийся урон, шипы травят цель.</p><div class="el-beats">Бьёт: Земля</div></div>
-      <div class="el rv" style="--c:#b08a64"><h3>Земля</h3><p>Валуны, пробивающие броню, и оглушение.</p><div class="el-beats">Бьёт: Молния</div></div>
-      <div class="el rv" style="--c:#ffd84a"><h3>Молния</h3><p>Цепная молния по нескольким целям.</p><div class="el-beats">Бьёт: Лёд</div></div>
-      <div class="el rv" style="--c:#b46cff"><h3>Аркана</h3><p>Чистый урон и дальний радиус.</p><div class="el-beats">Бьёт: всех понемногу</div></div>
+      <div class="el rv" style="--c:#ff6a2b"><div class="el-txt"><h3>Огонь</h3><p>Взрыв по площади и поджог. Горение прерывает регенерацию.</p><div class="el-beats">Бьёт: Природа</div></div><img class="el-img" src="assets/el/fire.webp" alt="" width="84" height="104" loading="lazy"></div>
+      <div class="el rv" style="--c:#4fc3f7"><div class="el-txt"><h3>Лёд</h3><p>Замедление и заморозка. Урон по области.</p><div class="el-beats">Бьёт: Огонь</div></div><img class="el-img" src="assets/el/ice.webp" alt="" width="83" height="104" loading="lazy"></div>
+      <div class="el rv" style="--c:#6fcf5a"><div class="el-txt"><h3>Природа</h3><p>Яд и накапливающийся урон, шипы травят цель.</p><div class="el-beats">Бьёт: Земля</div></div><img class="el-img" src="assets/el/nature.webp" alt="" width="102" height="104" loading="lazy"></div>
+      <div class="el rv" style="--c:#b08a64"><div class="el-txt"><h3>Земля</h3><p>Валуны, пробивающие броню, и оглушение.</p><div class="el-beats">Бьёт: Молния</div></div><img class="el-img" src="assets/el/earth.webp" alt="" width="135" height="104" loading="lazy"></div>
+      <div class="el rv" style="--c:#ffd84a"><div class="el-txt"><h3>Молния</h3><p>Цепная молния по нескольким целям.</p><div class="el-beats">Бьёт: Лёд</div></div><img class="el-img" src="assets/el/lightning.webp" alt="" width="76" height="104" loading="lazy"></div>
+      <div class="el rv" style="--c:#b46cff"><div class="el-txt"><h3>Аркана</h3><p>Чистый урон и дальний радиус.</p><div class="el-beats">Бьёт: всех понемногу</div></div><img class="el-img" src="assets/el/arcane.webp" alt="" width="48" height="104" loading="lazy"></div>
     </div>
     <div class="beats rv"><b>Контр-стихии:</b> Огонь → Природа → Земля → Молния → Лёд → Огонь &nbsp;·&nbsp; выгодная стихия даёт <b>+50%</b> урона, невыгодная — <b>−30%</b>.</div>
   </div>
