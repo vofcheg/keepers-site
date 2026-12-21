@@ -181,6 +181,15 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 .hcard:nth-child(3n) .himg{animation-delay:-2.1s}
 .sec-note{animation:tilegold 3.6s ease-in-out infinite;border-radius:999px}
 .stats b.pop{animation:starpop .45s ease-out}
+
+/* ---- родные рамка и кнопка игры ---- */
+.el{border:26px solid transparent;border-image:url(assets/ui/frame.png) 120 fill / 26px / 0 stretch;border-radius:0;background:transparent;padding:4px 10px 10px;box-shadow:none}
+.el:after{display:none}
+.el:hover{border-color:transparent;filter:brightness(1.04);transform:translateY(-3px)}
+.dl{border:30px solid transparent;border-image:url(assets/ui/frame.png) 120 fill / 30px / 0 stretch;border-radius:0;background:transparent;box-shadow:none}
+.dl:after{display:none}
+.btn-gold{border:0;border-radius:0;background:url(assets/ui/btn.png) center/100% 100% no-repeat;padding:13px 26px;box-shadow:none}
+.btn-gold:hover{box-shadow:none;filter:brightness(1.06);transform:translateY(-1px)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 
