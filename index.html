@@ -158,6 +158,27 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 .foe img{transition:transform .25s}
 .foe:hover img{transform:scale(1.08) translateY(-4px)}
 
+
+/* ---- анимации в стиле игры ---- */
+@keyframes bobY{50%{translate:0 -5px}}
+@keyframes bshine{0%,70%{left:-30%}90%,100%{left:120%}}
+@keyframes logoglow{0%,100%{filter:drop-shadow(0 2px 4px rgba(60,35,10,.25)) drop-shadow(0 0 6px rgba(255,170,60,.15))}50%{filter:drop-shadow(0 2px 4px rgba(60,35,10,.25)) drop-shadow(0 0 16px rgba(255,170,60,.6))}}
+@keyframes tilegold{0%,100%{box-shadow:0 0 0 2px #c9a25a,inset 0 0 0 2px #fff3d0,0 2px 6px rgba(90,60,20,.12),0 0 0 rgba(255,200,60,0)}50%{box-shadow:0 0 0 2px #c9a25a,inset 0 0 0 2px #fff3d0,0 2px 6px rgba(90,60,20,.12),0 0 18px rgba(255,200,60,.65)}}
+@keyframes starpop{from{transform:scale(.2) rotate(-40deg);opacity:0}}
+.logo{animation:logoglow 4.5s ease-in-out infinite}
+.btn-gold{position:relative;overflow:hidden}
+.btn-gold:after{content:'';position:absolute;top:0;bottom:0;left:-30%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:bshine 4.2s ease-in-out infinite;pointer-events:none}
+.el-img{animation:bobY 3.4s ease-in-out infinite}
+.el:nth-child(2) .el-img{animation-delay:-.5s}
+.el:nth-child(3) .el-img{animation-delay:-1s}
+.el:nth-child(4) .el-img{animation-delay:-1.5s}
+.el:nth-child(5) .el-img{animation-delay:-2s}
+.el:nth-child(6) .el-img{animation-delay:-2.5s}
+.himg{animation:bobY 3.8s ease-in-out infinite}
+.hcard:nth-child(2n) .himg{animation-delay:-1.2s}
+.hcard:nth-child(3n) .himg{animation-delay:-2.1s}
+.sec-note{animation:tilegold 3.6s ease-in-out infinite;border-radius:999px}
+.stats b.pop{animation:starpop .45s ease-out}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 
@@ -414,7 +435,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* счётчики чисел */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;cio.unobserve(el);const t=+el.dataset.count,t0=performance.now(),dur=1500;
-const step=n=>{const p=Math.min(1,(n-t0)/dur);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4});
+const step=n=>{const p=Math.min(1,(n-t0)/dur);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);else el.classList.add('pop')};requestAnimationFrame(step)}),{threshold:.4});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 
 /* угольки в hero */
