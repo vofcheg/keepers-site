@@ -6,14 +6,15 @@
 <title>Хранители Стихий — оборона королевства</title>
 <meta name="description" content="Tower defense: 6 стихий, 14 героев, 500 уровней и бесконечный режим. Скачайте бесплатно в RuStore.">
 <meta name="dsh-design" content="web">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{
   --bg:#efe0bb; --bg2:#fbf3dc; --panel:#fdf7e7;
   --gold:#7d4f0e; --gold2:#9c690f; --text:#3a2812; --muted:#6b5637;
   --line:#d4b574;
   --r:18px;
-  --font-d:Georgia,'Times New Roman',serif;
-  --font-b:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --font-d:'Russo One',Georgia,'Times New Roman',serif;
+  --font-b:'Rubik','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -102,7 +103,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,#e0a32e,#8a4d0a);-webk
 .hcard span{font-size:12px;color:color-mix(in srgb,var(--c) 40%,#2a1a08);letter-spacing:.05em;text-transform:uppercase}
 
 /* foes */
-.fgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.fgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
 .foe{aspect-ratio:1;border-radius:14px;border:2px solid #c9a25a;background:radial-gradient(circle at 50% 55%,#fffaf0,#f3e3ba 75%);display:flex;align-items:flex-end;justify-content:center;padding:8px;transition:.25s;box-shadow:0 2px 6px rgba(90,60,20,.12)}
 .foe:hover{transform:translateY(-4px);border-color:var(--gold2)}
 .foe img{width:100%;height:100%;object-fit:contain}
@@ -190,6 +191,19 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 .dl:after{display:none}
 .btn-gold{border:0;border-radius:0;background:url(assets/ui/btn.png) center/100% 100% no-repeat;padding:13px 26px;box-shadow:none}
 .btn-gold:hover{box-shadow:none;filter:brightness(1.06);transform:translateY(-1px)}
+
+/* ---- стиль экранов игры: плашки-заголовки, рамки, монстры ---- */
+.sechead{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:34px}
+.sechead .kicker{font-family:var(--font-d);font-size:26px;letter-spacing:.03em;text-transform:uppercase;color:#5a3510;text-shadow:0 1px 0 #ffe9b0;padding:12px 70px 14px;background:url(assets/ui/plaque.png) center/100% 100% no-repeat;min-width:240px;text-align:center;margin-bottom:16px}
+.sechead .sec-h{text-align:center}
+.sechead .sec-p{margin:0;max-width:760px;border:2px solid #c9a25a;border-radius:16px;background:rgba(253,247,231,.9);padding:12px 26px;box-shadow:inset 0 0 0 1px #f3e3ba}
+.el-img{height:104px;width:104px;object-fit:contain}
+.hcard{border:12px solid transparent;border-image:url(assets/ui/frame.png) 120 fill / 12px / 0 stretch;border-radius:0;background:transparent;box-shadow:none;padding:1px 8px}
+.hcard:after{display:none}
+.foe{position:relative;min-width:0;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 4px 5px;border:10px solid transparent;border-image:url(assets/ui/frame.png) 120 fill / 10px / 0 stretch;border-radius:0;background:transparent;box-shadow:none}
+.foe:after{display:none}
+.foe img{width:100%;height:64px;object-fit:contain}
+.foe-name{font-family:var(--font-d);font-size:12px;line-height:1.1;color:#4a2c0c;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 
@@ -218,7 +232,7 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
   .hero .wrap,.world{grid-template-columns:1fr}
   .elgrid{grid-template-columns:repeat(2,1fr)}
   .hgrid{grid-template-columns:repeat(2,1fr)}
-  .fgrid{grid-template-columns:repeat(4,1fr)}
+  .fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .shots{grid-template-columns:repeat(2,1fr)}
   .nav{display:none}
   .sec{padding:60px 0}
@@ -228,7 +242,7 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
   .elgrid{grid-template-columns:1fr}
   .hgrid{grid-template-columns:1fr}
   .shots{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:repeat(3,1fr)}
+  .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stats{gap:22px}
   .dl{padding:24px}
 }
@@ -284,10 +298,12 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 <!-- ELEMENTS -->
 <section class="sec" id="elements">
   <div class="wrap">
-    <div class="kicker rv">Стихии</div>
+    <div class="sechead">
+      <div class="kicker rv">Стихии</div>
     <h2 class="sec-h rv">Шесть стихий — шесть способов держать оборону</h2>
     <p class="sec-p rv">У каждой стихии свой характер: огонь выжигает площади, лёд останавливает, молния бьёт цепью. Смешивайте башни — и враги не пройдут.</p>
-    <p class="sec-note rv">Первые башни — бесплатно, без рекламы</p>
+    </div>
+<p class="sec-note rv">Первые башни — бесплатно, без рекламы</p>
     <div class="elgrid">
       <div class="el rv" style="--c:#ff6a2b" data-tip="tower:fire"><div class="el-txt"><h3>Огонь</h3><p>Взрыв по площади и поджог. Горение прерывает регенерацию.</p><div class="el-beats">Бьёт: Природа</div></div><img class="el-img" src="assets/el/fire.webp" alt="" width="100" height="104"></div>
       <div class="el rv" style="--c:#4fc3f7" data-tip="tower:ice"><div class="el-txt"><h3>Лёд</h3><p>Замедление и заморозка. Урон по области.</p><div class="el-beats">Бьёт: Огонь</div></div><img class="el-img" src="assets/el/ice.webp" alt="" width="67" height="104"></div>
@@ -303,9 +319,11 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 <!-- WORLD -->
 <section class="sec" id="world">
   <div class="wrap">
-    <div class="kicker rv">Мир</div>
+    <div class="sechead">
+      <div class="kicker rv">Мир</div>
     <h2 class="sec-h rv">50 глав-биомов — от зелёных холмов до Сердца Бездны</h2>
-    <div class="world">
+    </div>
+<div class="world">
       <div class="maps rv">
         <img src="assets/maps/map_00.jpg" alt="">
         <img src="assets/maps/map_01.jpg" alt="">
@@ -330,10 +348,12 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 <!-- HEROES -->
 <section class="sec" id="heroes">
   <div class="wrap">
-    <div class="kicker rv">Герои</div>
+    <div class="sechead">
+      <div class="kicker rv">Герои</div>
     <h2 class="sec-h rv">14 героев — по два на каждую стихию</h2>
     <p class="sec-p rv">Герой бесплатен, растёт до 10 уровня за убийства и волны и усиливается кристаллами-рангами. Каждый выбирает цель сам.</p>
-    <div class="hgrid">
+    </div>
+<div class="hgrid">
       <div class="hcard rv" data-tip="hero:h_paladin" style="--c:#cfc8bd"><img class="himg" src="assets/heroes/paladin.webp" alt=""><div class="htxt"><b>Паладин Аэрон</b><span>без стихии</span></div></div>
       <div class="hcard rv" data-tip="hero:h_mage" style="--c:#ff6a2b"><img class="himg" src="assets/heroes/mage.webp" alt=""><div class="htxt"><b>Магистр огня Игнис</b><span>огонь</span></div></div>
       <div class="hcard rv" data-tip="hero:h_ranger" style="--c:#6fcf5a"><img class="himg" src="assets/heroes/ranger.webp" alt=""><div class="htxt"><b>Лесная лучница Лира</b><span>природа</span></div></div>
@@ -355,10 +375,12 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 <!-- FOES -->
 <section class="sec" id="foes">
   <div class="wrap">
-    <div class="kicker rv">Враги</div>
+    <div class="sechead">
+      <div class="kicker rv">Враги</div>
     <h2 class="sec-h rv">139 видов монстров и 27 боссов</h2>
     <p class="sec-p rv">Летающие, бронированные, регенерирующие, лечащие союзников и призывающие подмогу. У каждого — свои сильные и слабые стороны в Библиотеке.</p>
-    <div class="fgrid rv">
+    </div>
+<div class="fgrid rv">
       <div class="foe" data-tip="foe:boss_balrog"><img src="assets/mon/boss_balrog.webp" alt=""></div>
       <div class="foe" data-tip="foe:boss_hydra"><img src="assets/mon/boss_hydra.webp" alt=""></div>
       <div class="foe" data-tip="foe:boss_icequeen"><img src="assets/mon/boss_icequeen.webp" alt=""></div>
@@ -384,9 +406,11 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 <!-- SCREENS -->
 <section class="sec" id="screens">
   <div class="wrap">
-    <div class="kicker rv">Скриншоты</div>
+    <div class="sechead">
+      <div class="kicker rv">Скриншоты</div>
     <h2 class="sec-h rv">Как это выглядит</h2>
-    <div class="shots">
+    </div>
+<div class="shots">
       <a class="shot rv" href="assets/screens/01_menu.jpg" target="_blank"><img src="assets/screens/01_menu.jpg" alt="Главное меню"><span>Главное меню</span></a>
       <a class="shot rv" href="assets/screens/02_campaign.jpg" target="_blank"><img src="assets/screens/02_campaign.jpg" alt="Карта кампании"><span>Карта кампании</span></a>
       <a class="shot rv" href="assets/screens/03_battle.jpg" target="_blank"><img src="assets/screens/03_battle.jpg" alt="Бой"><span>Бой</span></a>
@@ -478,6 +502,9 @@ if(more&&mbtn&&window.SITE_DATA){
   mbtn.textContent='Показать всех врагов · ещё '+rest.length;
   mbtn.addEventListener('click',()=>{const open=!more.hidden; more.hidden=open; mbtn.setAttribute('aria-expanded',String(!open)); mbtn.textContent=open?('Показать всех врагов · ещё '+rest.length):'Свернуть список врагов';});
 }
+
+/* имена монстров под картинкой (как в Библиотеке) */
+document.querySelectorAll('#foes .foe').forEach(el=>{const k=(el.dataset.tip||'').split(':')[1];const f=(window.SITE_DATA&&window.SITE_DATA.foes||{})[k];if(f&&!el.querySelector('.foe-name')){const s=document.createElement('span');s.className='foe-name';s.textContent=f.name;el.appendChild(s);}});
 </script>
 </body>
 </html>
