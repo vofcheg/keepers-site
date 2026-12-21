@@ -160,6 +160,28 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
+
+/* ---- рамки в стиле игры: уголки ---- */
+:root{--cnr-tl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M1.5%2014V6.5Q1.5%201.5%206.5%201.5H14%27%20fill%3D%27none%27%20stroke%3D%27%23b98a3c%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M4%2014V7.5Q4%204%207.5%204H14%27%20fill%3D%27none%27%20stroke%3D%27%23f0d792%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%273%27%20cy%3D%273%27%20r%3D%271.5%27%20fill%3D%27%23b98a3c%27%2F%3E%3C%2Fsvg%3E");--cnr-tr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cg%20transform%3D%27translate%2816%200%29%20scale%28-1%201%29%27%3E%3Cpath%20d%3D%27M1.5%2014V6.5Q1.5%201.5%206.5%201.5H14%27%20fill%3D%27none%27%20stroke%3D%27%23b98a3c%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M4%2014V7.5Q4%204%207.5%204H14%27%20fill%3D%27none%27%20stroke%3D%27%23f0d792%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%273%27%20cy%3D%273%27%20r%3D%271.5%27%20fill%3D%27%23b98a3c%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--cnr-bl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cg%20transform%3D%27translate%280%2016%29%20scale%281%20-1%29%27%3E%3Cpath%20d%3D%27M1.5%2014V6.5Q1.5%201.5%206.5%201.5H14%27%20fill%3D%27none%27%20stroke%3D%27%23b98a3c%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M4%2014V7.5Q4%204%207.5%204H14%27%20fill%3D%27none%27%20stroke%3D%27%23f0d792%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%273%27%20cy%3D%273%27%20r%3D%271.5%27%20fill%3D%27%23b98a3c%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--cnr-br:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cg%20transform%3D%27translate%2816%2016%29%20scale%28-1%20-1%29%27%3E%3Cpath%20d%3D%27M1.5%2014V6.5Q1.5%201.5%206.5%201.5H14%27%20fill%3D%27none%27%20stroke%3D%27%23b98a3c%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M4%2014V7.5Q4%204%207.5%204H14%27%20fill%3D%27none%27%20stroke%3D%27%23f0d792%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%273%27%20cy%3D%273%27%20r%3D%271.5%27%20fill%3D%27%23b98a3c%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.hcard,.foe,.beats,.dl{position:relative}
+.el:after,.hcard:after,.foe:after,.beats:after,.dl:after{content:'';position:absolute;inset:2px;border-radius:12px;pointer-events:none;background:var(--cnr-tl) left top/13px 13px no-repeat,var(--cnr-tr) right top/13px 13px no-repeat,var(--cnr-bl) left bottom/13px 13px no-repeat,var(--cnr-br) right bottom/13px 13px no-repeat}
+.hcard{border:2px solid #c9a25a;box-shadow:inset 0 0 0 1px #f3e3ba,0 2px 6px rgba(90,60,20,.12)}
+.el{box-shadow:inset 0 0 0 2px #f3e3ba,0 2px 8px rgba(90,60,20,.12),inset 0 0 0 3px rgba(201,162,90,.25)}
+.foe{box-shadow:inset 0 0 0 1px #fff6dc,0 2px 6px rgba(90,60,20,.14)}
+.morewrap{display:flex;justify-content:center;margin-top:26px}
+.fgrid-more{margin-top:10px}
+.fgrid-more[hidden]{display:none}
+.tip{position:fixed;left:0;top:0;z-index:300;max-width:270px;padding:10px 13px;border-radius:12px;border:2px solid #c9a25a;background:var(--panel);color:var(--text);box-shadow:0 12px 28px rgba(60,35,10,.35);font-size:12.5px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .12s;will-change:transform}
+.tip.on{opacity:1}
+.tip b{font-size:13.5px}
+.tip p{margin-top:6px;color:var(--muted)}
+.tip .tsub{font-size:11.5px;color:var(--gold);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.tip .trow{display:flex;flex-wrap:wrap;gap:4px 12px}
+.tip .trow span{white-space:nowrap;color:var(--muted)}
+.tip .trow b{color:var(--text);font-size:12.5px}
+.tip .ttags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tip .ttags span{padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--gold)}
+
 @media (max-width:900px){
   .hero .wrap,.world{grid-template-columns:1fr}
   .elgrid{grid-template-columns:repeat(2,1fr)}
@@ -236,12 +258,12 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
     <p class="sec-p rv">У каждой стихии свой характер: огонь выжигает площади, лёд останавливает, молния бьёт цепью. Смешивайте башни — и враги не пройдут.</p>
     <p class="sec-note rv">Первые башни — бесплатно, без рекламы</p>
     <div class="elgrid">
-      <div class="el rv" style="--c:#ff6a2b"><div class="el-txt"><h3>Огонь</h3><p>Взрыв по площади и поджог. Горение прерывает регенерацию.</p><div class="el-beats">Бьёт: Природа</div></div><img class="el-img" src="assets/el/fire.webp" alt="" width="100" height="104"></div>
-      <div class="el rv" style="--c:#4fc3f7"><div class="el-txt"><h3>Лёд</h3><p>Замедление и заморозка. Урон по области.</p><div class="el-beats">Бьёт: Огонь</div></div><img class="el-img" src="assets/el/ice.webp" alt="" width="67" height="104"></div>
-      <div class="el rv" style="--c:#6fcf5a"><div class="el-txt"><h3>Природа</h3><p>Яд и накапливающийся урон, шипы травят цель.</p><div class="el-beats">Бьёт: Земля</div></div><img class="el-img" src="assets/el/nature.webp" alt="" width="81" height="104"></div>
-      <div class="el rv" style="--c:#b08a64"><div class="el-txt"><h3>Земля</h3><p>Валуны, пробивающие броню, и оглушение.</p><div class="el-beats">Бьёт: Молния</div></div><img class="el-img" src="assets/el/earth.webp" alt="" width="132" height="104"></div>
-      <div class="el rv" style="--c:#ffd84a"><div class="el-txt"><h3>Молния</h3><p>Цепная молния по нескольким целям.</p><div class="el-beats">Бьёт: Лёд</div></div><img class="el-img" src="assets/el/lightning.webp" alt="" width="48" height="104"></div>
-      <div class="el rv" style="--c:#b46cff"><div class="el-txt"><h3>Аркана</h3><p>Чистый урон и дальний радиус.</p><div class="el-beats">Бьёт: всех понемногу</div></div><img class="el-img" src="assets/el/arcane.webp" alt="" width="45" height="104"></div>
+      <div class="el rv" style="--c:#ff6a2b" data-tip="tower:fire"><div class="el-txt"><h3>Огонь</h3><p>Взрыв по площади и поджог. Горение прерывает регенерацию.</p><div class="el-beats">Бьёт: Природа</div></div><img class="el-img" src="assets/el/fire.webp" alt="" width="100" height="104"></div>
+      <div class="el rv" style="--c:#4fc3f7" data-tip="tower:ice"><div class="el-txt"><h3>Лёд</h3><p>Замедление и заморозка. Урон по области.</p><div class="el-beats">Бьёт: Огонь</div></div><img class="el-img" src="assets/el/ice.webp" alt="" width="67" height="104"></div>
+      <div class="el rv" style="--c:#6fcf5a" data-tip="tower:nature"><div class="el-txt"><h3>Природа</h3><p>Яд и накапливающийся урон, шипы травят цель.</p><div class="el-beats">Бьёт: Земля</div></div><img class="el-img" src="assets/el/nature.webp" alt="" width="81" height="104"></div>
+      <div class="el rv" style="--c:#b08a64" data-tip="tower:earth"><div class="el-txt"><h3>Земля</h3><p>Валуны, пробивающие броню, и оглушение.</p><div class="el-beats">Бьёт: Молния</div></div><img class="el-img" src="assets/el/earth.webp" alt="" width="132" height="104"></div>
+      <div class="el rv" style="--c:#ffd84a" data-tip="tower:lightning"><div class="el-txt"><h3>Молния</h3><p>Цепная молния по нескольким целям.</p><div class="el-beats">Бьёт: Лёд</div></div><img class="el-img" src="assets/el/lightning.webp" alt="" width="48" height="104"></div>
+      <div class="el rv" style="--c:#b46cff" data-tip="tower:arcane"><div class="el-txt"><h3>Аркана</h3><p>Чистый урон и дальний радиус.</p><div class="el-beats">Бьёт: всех понемногу</div></div><img class="el-img" src="assets/el/arcane.webp" alt="" width="45" height="104"></div>
     </div>
     <div class="beats rv"><b>Контр-стихии:</b> Огонь → Природа → Земля → Молния → Лёд → Огонь &nbsp;·&nbsp; выгодная стихия даёт <b>+50%</b> урона, невыгодная — <b>−30%</b>.</div>
   </div>
@@ -281,20 +303,20 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
     <h2 class="sec-h rv">14 героев — по два на каждую стихию</h2>
     <p class="sec-p rv">Герой бесплатен, растёт до 10 уровня за убийства и волны и усиливается кристаллами-рангами. Каждый выбирает цель сам.</p>
     <div class="hgrid">
-      <div class="hcard rv" style="--c:#cfc8bd"><img class="himg" src="assets/heroes/paladin.webp" alt=""><div class="htxt"><b>Паладин Аэрон</b><span>без стихии</span></div></div>
-      <div class="hcard rv" style="--c:#ff6a2b"><img class="himg" src="assets/heroes/mage.webp" alt=""><div class="htxt"><b>Магистр огня Игнис</b><span>огонь</span></div></div>
-      <div class="hcard rv" style="--c:#6fcf5a"><img class="himg" src="assets/heroes/ranger.webp" alt=""><div class="htxt"><b>Лесная лучница Лира</b><span>природа</span></div></div>
-      <div class="hcard rv" style="--c:#ffd84a"><img class="himg" src="assets/heroes/shaman.webp" alt=""><div class="htxt"><b>Шаман бури Тарог</b><span>молния</span></div></div>
-      <div class="hcard rv" style="--c:#b08a64"><img class="himg" src="assets/heroes/engineer.webp" alt=""><div class="htxt"><b>Инженер Борин</b><span>земля</span></div></div>
-      <div class="hcard rv" style="--c:#b46cff"><img class="himg" src="assets/heroes/hunter.webp" alt=""><div class="htxt"><b>Охотник Рейн</b><span>аркана</span></div></div>
-      <div class="hcard rv" style="--c:#b46cff"><img class="himg" src="assets/heroes/warlock.webp" alt=""><div class="htxt"><b>Чернокнижник Морт</b><span>аркана</span></div></div>
-      <div class="hcard rv" style="--c:#6fcf5a"><img class="himg" src="assets/heroes/druid.webp" alt=""><div class="htxt"><b>Друид Элдрин</b><span>природа</span></div></div>
-      <div class="hcard rv" style="--c:#ff6a2b"><img class="himg" src="assets/heroes/pyro.webp" alt=""><div class="htxt"><b>Пиромант Кассар</b><span>огонь</span></div></div>
-      <div class="hcard rv" style="--c:#4fc3f7"><img class="himg" src="assets/heroes/frost.webp" alt=""><div class="htxt"><b>Ведунья льда Сирра</b><span>лёд</span></div></div>
-      <div class="hcard rv" style="--c:#4fc3f7"><img class="himg" src="assets/heroes/ice.webp" alt=""><div class="htxt"><b>Ледяной страж Бьёрн</b><span>лёд</span></div></div>
-      <div class="hcard rv" style="--c:#b08a64"><img class="himg" src="assets/heroes/rock.webp" alt=""><div class="htxt"><b>Каменный страж Гром</b><span>земля</span></div></div>
-      <div class="hcard rv" style="--c:#ffd84a"><img class="himg" src="assets/heroes/storm.webp" alt=""><div class="htxt"><b>Громовержец Ваал</b><span>молния</span></div></div>
-      <div class="hcard rv" style="--c:#cfc8bd"><img class="himg" src="assets/heroes/univ.webp" alt=""><div class="htxt"><b>Странник Эфир</b><span>универсальный</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_paladin" style="--c:#cfc8bd"><img class="himg" src="assets/heroes/paladin.webp" alt=""><div class="htxt"><b>Паладин Аэрон</b><span>без стихии</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_mage" style="--c:#ff6a2b"><img class="himg" src="assets/heroes/mage.webp" alt=""><div class="htxt"><b>Магистр огня Игнис</b><span>огонь</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_ranger" style="--c:#6fcf5a"><img class="himg" src="assets/heroes/ranger.webp" alt=""><div class="htxt"><b>Лесная лучница Лира</b><span>природа</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_shaman" style="--c:#ffd84a"><img class="himg" src="assets/heroes/shaman.webp" alt=""><div class="htxt"><b>Шаман бури Тарог</b><span>молния</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_engineer" style="--c:#b08a64"><img class="himg" src="assets/heroes/engineer.webp" alt=""><div class="htxt"><b>Инженер Борин</b><span>земля</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_hunter" style="--c:#b46cff"><img class="himg" src="assets/heroes/hunter.webp" alt=""><div class="htxt"><b>Охотник Рейн</b><span>аркана</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_warlock" style="--c:#b46cff"><img class="himg" src="assets/heroes/warlock.webp" alt=""><div class="htxt"><b>Чернокнижник Морт</b><span>аркана</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_druid" style="--c:#6fcf5a"><img class="himg" src="assets/heroes/druid.webp" alt=""><div class="htxt"><b>Друид Элдрин</b><span>природа</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_pyro" style="--c:#ff6a2b"><img class="himg" src="assets/heroes/pyro.webp" alt=""><div class="htxt"><b>Пиромант Кассар</b><span>огонь</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_frost" style="--c:#4fc3f7"><img class="himg" src="assets/heroes/frost.webp" alt=""><div class="htxt"><b>Ведунья льда Сирра</b><span>лёд</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_ice" style="--c:#4fc3f7"><img class="himg" src="assets/heroes/ice.webp" alt=""><div class="htxt"><b>Ледяной страж Бьёрн</b><span>лёд</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_rock" style="--c:#b08a64"><img class="himg" src="assets/heroes/rock.webp" alt=""><div class="htxt"><b>Каменный страж Гром</b><span>земля</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_storm" style="--c:#ffd84a"><img class="himg" src="assets/heroes/storm.webp" alt=""><div class="htxt"><b>Громовержец Ваал</b><span>молния</span></div></div>
+      <div class="hcard rv" data-tip="hero:h_univ" style="--c:#cfc8bd"><img class="himg" src="assets/heroes/univ.webp" alt=""><div class="htxt"><b>Странник Эфир</b><span>универсальный</span></div></div>
     </div>
   </div>
 </section>
@@ -306,23 +328,25 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
     <h2 class="sec-h rv">139 видов монстров и 27 боссов</h2>
     <p class="sec-p rv">Летающие, бронированные, регенерирующие, лечащие союзников и призывающие подмогу. У каждого — свои сильные и слабые стороны в Библиотеке.</p>
     <div class="fgrid rv">
-      <div class="foe" title="Балрог"><img src="assets/mon/boss_balrog.webp" alt=""></div>
-      <div class="foe" title="Гидра"><img src="assets/mon/boss_hydra.webp" alt=""></div>
-      <div class="foe" title="Ледяная королева"><img src="assets/mon/boss_icequeen.webp" alt=""></div>
-      <div class="foe" title="Огненная ведьма"><img src="assets/mon/boss_firewitch.webp" alt=""></div>
-      <div class="foe" title="Владыка бури"><img src="assets/mon/boss_storm.webp" alt=""></div>
-      <div class="foe" title="Хронос"><img src="assets/mon/boss_chronos.webp" alt=""></div>
-      <div class="foe" title="Фараон"><img src="assets/mon/boss_pharaoh.webp" alt=""></div>
-      <div class="foe" title="Королева пауков"><img src="assets/mon/boss_spiderqueen.webp" alt=""></div>
-      <div class="foe" title="Ангел"><img src="assets/mon/boss_angel.webp" alt=""></div>
-      <div class="foe" title="Кристальный голем"><img src="assets/mon/boss_crystalgolem.webp" alt=""></div>
-      <div class="foe" title="Минотавр"><img src="assets/mon/minotaur.webp" alt=""></div>
-      <div class="foe" title="Циклоп"><img src="assets/mon/cyclops.webp" alt=""></div>
-      <div class="foe" title="Василиск"><img src="assets/mon/basilisk.webp" alt=""></div>
-      <div class="foe" title="Банши"><img src="assets/mon/banshee.webp" alt=""></div>
-      <div class="foe" title="Жнец"><img src="assets/mon/reaper.webp" alt=""></div>
-      <div class="foe" title="Скелет-лучник"><img src="assets/mon/skelarcher.webp" alt=""></div>
+      <div class="foe" data-tip="foe:boss_balrog"><img src="assets/mon/boss_balrog.webp" alt=""></div>
+      <div class="foe" data-tip="foe:boss_hydra"><img src="assets/mon/boss_hydra.webp" alt=""></div>
+      <div class="foe" data-tip="foe:boss_icequeen"><img src="assets/mon/boss_icequeen.webp" alt=""></div>
+      <div class="foe" data-tip="foe:boss_firewitch"><img src="assets/mon/boss_firewitch.webp" alt=""></div>
+      <div class="foe" data-tip="foe:boss_storm"><img src="assets/mon/boss_storm.webp" alt=""></div>
+      <div class="foe" data-tip="foe:boss_chronos"><img src="assets/mon/boss_chronos.webp" alt=""></div>
+      <div class="foe" data-tip="foe:boss_pharaoh"><img src="assets/mon/boss_pharaoh.webp" alt=""></div>
+      <div class="foe" data-tip="foe:boss_spiderqueen"><img src="assets/mon/boss_spiderqueen.webp" alt=""></div>
+      <div class="foe" data-tip="foe:boss_angel"><img src="assets/mon/boss_angel.webp" alt=""></div>
+      <div class="foe" data-tip="foe:boss_crystalgolem"><img src="assets/mon/boss_crystalgolem.webp" alt=""></div>
+      <div class="foe" data-tip="foe:minotaur"><img src="assets/mon/minotaur.webp" alt=""></div>
+      <div class="foe" data-tip="foe:cyclops"><img src="assets/mon/cyclops.webp" alt=""></div>
+      <div class="foe" data-tip="foe:basilisk"><img src="assets/mon/basilisk.webp" alt=""></div>
+      <div class="foe" data-tip="foe:banshee"><img src="assets/mon/banshee.webp" alt=""></div>
+      <div class="foe" data-tip="foe:reaper"><img src="assets/mon/reaper.webp" alt=""></div>
+      <div class="foe" data-tip="foe:skelarcher"><img src="assets/mon/skelarcher.webp" alt=""></div>
     </div>
+    <div class="fgrid fgrid-more" id="morefoes" hidden></div>
+    <div class="morewrap"><button class="btn btn-gold" id="morebtn" type="button" aria-expanded="false">Показать всех врагов</button></div>
   </div>
 </section>
 
@@ -374,6 +398,8 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
   </div>
 </footer>
 
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="assets/data.js"></script>
 <script>
 const doc=document.documentElement;
 doc.classList.add('anim');
@@ -394,6 +420,33 @@ document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 /* угольки в hero */
 const em=document.querySelector('.embers');
 if(em){for(let i=0;i<18;i++){const s=document.createElement('i');const sz=3+Math.random()*4;s.style.left=(Math.random()*100)+'%';s.style.width=s.style.height=sz+'px';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*14)+'s';em.appendChild(s)}}
+
+/* ---- параметры при наведении ---- */
+const ELN={fire:'Огонь',ice:'Лёд',nature:'Природа',earth:'Земля',lightning:'Молния',arcane:'Аркана',none:'Без стихии'};
+const tip=document.getElementById('tip');
+let tipOn=false;
+function tipHTML(q){
+  const i=q.indexOf(':'),k=q.slice(0,i),id=q.slice(i+1),D=window.SITE_DATA||{};
+  if(k==='tower'){const t=(D.towers||{})[id]; if(!t)return ''; return '<b>'+t.name+'</b><div class="tsub">'+(ELN[t.el]||'')+' · '+t.cost+'★</div><div class="trow"><span>Урон <b>'+t.dmg+'</b></span><span>Дальность <b>'+t.range+'</b></span><span>Скорость <b>'+t.rate+'/с</b></span></div><p>'+(t.desc||'')+'</p>';}
+  if(k==='hero'){const x=(D.heroes||{})[id]; if(!x)return ''; return '<b>'+x.name+'</b><div class="tsub">'+(ELN[x.el]||'')+'</div><div class="trow"><span>Урон <b>'+x.dmg+'</b></span><span>Дальность <b>'+x.range+'</b></span><span>Скорость <b>'+x.rate+'/с</b></span></div><p>'+(x.desc||'')+'</p>';}
+  if(k==='foe'){const f=(D.foes||{})[id]; if(!f)return ''; return '<b>'+f.name+'</b><div class="tsub">'+(ELN[f.el]||'')+(f.boss?' · босс':'')+(f.minL?' · с ур. '+f.minL:'')+'</div><div class="trow"><span>Здоровье <b>'+f.hp+'</b></span><span>Скорость <b>'+f.speed+'</b></span><span>Награда <b>'+f.reward+' з.</b></span></div>'+((f.tr&&f.tr.length)?'<div class="ttags">'+f.tr.map(x=>'<span>'+x+'</span>').join('')+'</div>':'');}
+  return '';
+}
+function tipMove(e){ if(!tipOn)return; const w=tip.offsetWidth,hh=tip.offsetHeight; let x=e.clientX+16,y=e.clientY+18; if(x+w>innerWidth-8)x=e.clientX-w-12; if(y+hh>innerHeight-8)y=e.clientY-hh-12; tip.style.transform='translate('+Math.max(4,x)+'px,'+Math.max(4,y)+'px)'; }
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]'); if(!el)return; const s=tipHTML(el.dataset.tip); if(!s)return; tip.innerHTML=s; tip.classList.add('on'); tipOn=true; tipMove(e);});
+document.addEventListener('mouseout',e=>{const el=e.target.closest('[data-tip]'); if(el&&!el.contains(e.relatedTarget)){tip.classList.remove('on'); tipOn=false;}});
+document.addEventListener('mousemove',tipMove);
+
+/* ---- все враги по кнопке ---- */
+const more=document.getElementById('morefoes'), mbtn=document.getElementById('morebtn');
+if(more&&mbtn&&window.SITE_DATA){
+  const have=new Set([...document.querySelectorAll('#foes .foe')].map(e=>(e.dataset.tip||'').split(':')[1]));
+  const F=window.SITE_DATA.foes||{};
+  const rest=Object.keys(F).filter(k=>!have.has(k)).sort((a,b)=>(!!F[a].boss-!!F[b].boss)||(F[a].minL-F[b].minL)||String(F[a].name).localeCompare(String(F[b].name),'ru'));
+  more.innerHTML=rest.map(k=>'<div class="foe" data-tip="foe:'+k+'"><img src="assets/mon/'+k+'.webp" alt=""></div>').join('');
+  mbtn.textContent='Показать всех врагов · ещё '+rest.length;
+  mbtn.addEventListener('click',()=>{const open=!more.hidden; more.hidden=open; mbtn.setAttribute('aria-expanded',String(!open)); mbtn.textContent=open?('Показать всех врагов · ещё '+rest.length):'Свернуть список врагов';});
+}
 </script>
 </body>
 </html>
