@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -117,6 +117,39 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .rv{opacity:1}
 .rv.in{opacity:1}
 
+/* ---- motion ---- */
+@keyframes shine{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes phoneFloat{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(-1.5deg) translateY(-12px)}}
+@keyframes glowPulse{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.75;transform:scale(1.04)}}
+@keyframes emberRise{0%{transform:translateY(0) scale(1);opacity:0}8%{opacity:.9}100%{transform:translateY(-640px) scale(.25);opacity:0}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes btnPulse{0%,100%{box-shadow:0 6px 20px rgba(232,184,74,.25),0 0 0 0 rgba(240,214,138,.35)}50%{box-shadow:0 8px 26px rgba(232,184,74,.4),0 0 0 10px rgba(240,214,138,0)}}
+
+html.anim .rv{transform:translateY(26px);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+html.anim .rv.in{transform:none}
+
+h1 em{background:linear-gradient(105deg,#ffe9ad 35%,#fffbe6 50%,#e2a93d 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 7s linear infinite}
+
+.hero-visual:before{content:'';position:absolute;inset:-8% -6%;background:radial-gradient(closest-side,rgba(240,214,138,.32),transparent 70%);filter:blur(8px);z-index:-1;animation:glowPulse 6s ease-in-out infinite;pointer-events:none}
+.phone{animation:phoneFloat 9s ease-in-out infinite}
+.cta .btn-gold{animation:btnPulse 3.2s ease-in-out infinite}
+
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.embers i{position:absolute;bottom:-14px;border-radius:50%;background:radial-gradient(circle,#fff3c4,#f0b93a 55%,transparent 72%);box-shadow:0 0 10px 2px rgba(240,185,58,.55);animation:emberRise linear infinite}
+
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#f0d68a,#ffd15c);box-shadow:0 0 10px rgba(255,209,92,.8)}
+.hdr{transition:box-shadow .3s,background .3s}
+.hdr.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(11,8,6,.92)}
+
+.el .el-beats{transition:letter-spacing .25s}
+.el:hover .el-beats{letter-spacing:.14em}
+.hcard{transition:transform .25s,border-color .25s}
+.hcard:hover{transform:translateY(-4px)}
+.foe img{transition:transform .25s}
+.foe:hover img{transform:scale(1.08) translateY(-4px)}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
 @media (max-width:900px){
   .hero .wrap,.world{grid-template-columns:1fr}
   .elgrid{grid-template-columns:repeat(2,1fr)}
@@ -138,6 +171,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 </head>
 <body>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
+
 <header class="hdr">
   <div class="wrap">
     <a href="#top"><img class="logo" src="assets/logo.png" alt="Хранители Стихий"></a>
@@ -156,6 +191,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <!-- HERO -->
 <section class="hero">
+  <div class="embers" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <div class="kicker">Tower defense · RuStore · 6+ · Офлайн</div>
@@ -167,10 +203,10 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
         <a class="btn btn-ghost" href="#screens">Смотреть скриншоты</a>
       </div>
       <div class="stats">
-        <div><b>500</b><span>уровней</span></div>
-        <div><b>14</b><span>героев</span></div>
-        <div><b>139</b><span>врагов</span></div>
-        <div><b>27</b><span>боссов</span></div>
+        <div><b data-count="500">500</b><span>уровней</span></div>
+        <div><b data-count="14">14</b><span>героев</span></div>
+        <div><b data-count="139">139</b><span>врагов</span></div>
+        <div><b data-count="27">27</b><span>боссов</span></div>
       </div>
     </div>
     <div class="hero-visual">
@@ -214,7 +250,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
         <img src="assets/maps/map_05.jpg" alt="">
       </div>
       <div class="rv">
-        <div class="big">500</div>
+        <div class="big" data-count="500">500</div>
         <p class="sec-p" style="margin-bottom:14px">уровней кампании. Каждый биом — свой террейн, погода, мутаторы и босс.</p>
         <div class="chips">
           <span class="chip">Лес</span><span class="chip">Пустоши</span><span class="chip">Мёрзлые пики</span>
@@ -327,11 +363,25 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 </footer>
 
 <script>
+const doc=document.documentElement;
+doc.classList.add('anim');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),1200);
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),1500);
+
+/* прогресс скролла + тень шапки */
+const pr=document.getElementById('progress'),hdr=document.querySelector('.hdr');
+const onScroll=()=>{const max=doc.scrollHeight-doc.clientHeight;pr.style.width=(max>0?doc.scrollTop/max*100:0)+'%';hdr.classList.toggle('scrolled',doc.scrollTop>12)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* счётчики чисел */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;cio.unobserve(el);const t=+el.dataset.count,t0=performance.now(),dur=1500;
+const step=n=>{const p=Math.min(1,(n-t0)/dur);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* угольки в hero */
+const em=document.querySelector('.embers');
+if(em){for(let i=0;i<18;i++){const s=document.createElement('i');const sz=3+Math.random()*4;s.style.left=(Math.random()*100)+'%';s.style.width=s.style.height=sz+'px';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*14)+'s';em.appendChild(s)}}
 </script>
 </body>
 </html>
-
-
