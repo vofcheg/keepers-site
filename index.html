@@ -293,6 +293,10 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 .lb-n{right:12px;top:50%;transform:translateY(-50%)}
 .maps img{cursor:zoom-in}
 .shots .shot{cursor:zoom-in}
+
+/* ---- «Контр-стихии»: плашка plaque_desc на весь блок; у стихий рамок нет ---- */
+.beats.cycbox{border:26px solid transparent;border-image:url(assets/ui/plaque_desc.png) 180 110 110 110 fill / 26px 24px 24px 24px / 0 stretch;border-radius:0;background:transparent;box-shadow:none;padding:8px 20px 10px}
+.beats.cycbox:after{display:none!important}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 
@@ -401,44 +405,24 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
       <div class="el rv" style="--c:#b46cff" data-tip="tower:arcane"><div class="el-txt"><h3>Аркана</h3><p>Чистый урон и дальний радиус.</p><div class="el-beats">Бьёт: всех понемногу</div></div><img class="el-img" src="assets/el/arcane.webp" alt="" width="45" height="104"></div>
     </div>
     <div class="beats rv cycbox">
-<svg class="cycsvg" viewBox="0 0 480 480" role="img" aria-label="Круг контр-стихий: Огонь бьёт Природу, Природа — Землю, Земля — Молнию, Молния — Лёд, Лёд — Огонь">
-  <circle cx="240" cy="240" r="160" fill="none" stroke="#c9a25a" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" opacity=".9"/>
+<svg class="cycsvg" viewBox="0 0 400 400" role="img" aria-label="Круг контр-стихий: Огонь бьёт Природу, Природа — Землю, Земля — Молнию, Молния — Лёд, Лёд — Огонь">
+  <circle cx="200" cy="200" r="130" fill="none" stroke="#c9a25a" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" opacity=".9"/>
   <g fill="#7a5320">
-    <path d="M-6 -9 L9 0 L-6 9 Z" transform="translate(334 110.6) rotate(36)"/>
-    <path d="M-6 -9 L9 0 L-6 9 Z" transform="translate(392.2 289.4) rotate(108)"/>
-    <path d="M-6 -9 L9 0 L-6 9 Z" transform="translate(240 400) rotate(180)"/>
-    <path d="M-6 -9 L9 0 L-6 9 Z" transform="translate(87.8 289.4) rotate(252)"/>
-    <path d="M-6 -9 L9 0 L-6 9 Z" transform="translate(146 110.6) rotate(324)"/>
+    <path d="M-6 -9 L9 0 L-6 9 Z" transform="translate(276.4 94.8) rotate(36)"/>
+    <path d="M-6 -9 L9 0 L-6 9 Z" transform="translate(323.6 240.2) rotate(108)"/>
+    <path d="M-6 -9 L9 0 L-6 9 Z" transform="translate(200 330) rotate(180)"/>
+    <path d="M-6 -9 L9 0 L-6 9 Z" transform="translate(76.4 240.2) rotate(252)"/>
+    <path d="M-6 -9 L9 0 L-6 9 Z" transform="translate(123.6 94.8) rotate(324)"/>
   </g>
-  <g font-family="'Russo One',sans-serif" font-size="13" text-anchor="start" fill="#28180a">
-    <g transform="translate(240 80)">
-      <image href="assets/ui/plaque_desc.png" x="-68" y="-36" width="136" height="72" preserveAspectRatio="none"/>
-      <image href="assets/ui/el_fire.png" x="-52" y="-22" width="44" height="44"/>
-      <text x="-4" y="5">Огонь</text>
-    </g>
-    <g transform="translate(392.2 190.6)">
-      <image href="assets/ui/plaque_desc.png" x="-68" y="-36" width="136" height="72" preserveAspectRatio="none"/>
-      <image href="assets/ui/el_nature.png" x="-52" y="-22" width="44" height="44"/>
-      <text x="-4" y="5">Природа</text>
-    </g>
-    <g transform="translate(334 369.4)">
-      <image href="assets/ui/plaque_desc.png" x="-68" y="-36" width="136" height="72" preserveAspectRatio="none"/>
-      <image href="assets/ui/el_earth.png" x="-52" y="-22" width="44" height="44"/>
-      <text x="-4" y="5">Земля</text>
-    </g>
-    <g transform="translate(146 369.4)">
-      <image href="assets/ui/plaque_desc.png" x="-68" y="-36" width="136" height="72" preserveAspectRatio="none"/>
-      <image href="assets/ui/el_lightning.png" x="-52" y="-22" width="44" height="44"/>
-      <text x="-4" y="5">Молния</text>
-    </g>
-    <g transform="translate(87.8 190.6)">
-      <image href="assets/ui/plaque_desc.png" x="-68" y="-36" width="136" height="72" preserveAspectRatio="none"/>
-      <image href="assets/ui/el_ice.png" x="-52" y="-22" width="44" height="44"/>
-      <text x="-4" y="5">Лёд</text>
-    </g>
+  <g font-family="'Russo One',sans-serif" font-size="15" text-anchor="middle" fill="#28180a">
+    <g transform="translate(200 70)"><image href="assets/ui/el_fire.png" x="-46" y="-46" width="92" height="92"/><text y="66">Огонь</text></g>
+    <g transform="translate(323.6 159.8)"><image href="assets/ui/el_nature.png" x="-46" y="-46" width="92" height="92"/><text y="66">Природа</text></g>
+    <g transform="translate(276.4 305.2)"><image href="assets/ui/el_earth.png" x="-46" y="-46" width="92" height="92"/><text y="66">Земля</text></g>
+    <g transform="translate(123.6 305.2)"><image href="assets/ui/el_lightning.png" x="-46" y="-46" width="92" height="92"/><text y="66">Молния</text></g>
+    <g transform="translate(76.4 159.8)"><image href="assets/ui/el_ice.png" x="-46" y="-46" width="92" height="92"/><text y="66">Лёд</text></g>
   </g>
-  <text x="240" y="237" text-anchor="middle" font-family="'Rubik',sans-serif" font-size="13" letter-spacing="1.5" fill="#8a6a3a">КОНТР-</text>
-  <text x="240" y="254" text-anchor="middle" font-family="'Rubik',sans-serif" font-size="13" letter-spacing="1.5" fill="#8a6a3a">СТИХИИ</text>
+  <text x="200" y="197" text-anchor="middle" font-family="'Rubik',sans-serif" font-size="13" letter-spacing="1.5" fill="#8a6a3a">КОНТР-</text>
+  <text x="200" y="214" text-anchor="middle" font-family="'Rubik',sans-serif" font-size="13" letter-spacing="1.5" fill="#8a6a3a">СТИХИИ</text>
 </svg>
 <div class="cycnote">выгодная стихия даёт <b>+50%</b> урона, невыгодная — <b>−30%</b></div>
 </div>
