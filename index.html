@@ -276,6 +276,10 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 .cycsvg{width:min(400px,100%);height:auto;display:block}
 .cycnote{font-size:14px;color:var(--muted);text-align:center}
 .cycnote b{color:#2a1a08}
+
+/* ---- блик: по скруглённой форме кнопки, без прямоугольника на концах ---- */
+.btn-gold:after{top:-24px;bottom:-24px;left:-24px;right:-24px;width:auto;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:300% 100%;background-repeat:no-repeat;animation:bshine3 4.2s ease-in-out infinite;clip-path:inset(5px 5px 8px 5px round 26px)}
+@keyframes bshine3{0%,70%{background-position:130% 0}90%,100%{background-position:-30% 0}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 
