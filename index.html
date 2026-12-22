@@ -245,6 +245,12 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 /* ---- золотая кнопка «Смотреть скриншоты»: btn_gold.webp ---- */
 .btn-ghost{border:22px solid transparent;border-image:url(assets/ui/btn_gold.webp) 60 fill / 22px / 0 stretch;border-radius:0;background:transparent;box-shadow:none;padding:0 26px;font-family:var(--font-d);font-size:16px;line-height:1;color:#4a2a08;text-shadow:0 1px 0 rgba(255,240,190,.6);letter-spacing:.02em}
 .btn-ghost:hover{filter:brightness(1.08);transform:translateY(-1px);color:#3a1c05;border-color:transparent}
+
+/* ---- герои: без свечения, рамка card_frame ---- */
+.hcard{border:0 solid transparent;border-width:16px 12px 18px 12px;border-image:url(assets/ui/card_frame.png) 110 70 130 70 fill / 16px 12px 18px 12px / 0 stretch;box-shadow:none!important}
+.hcard:hover{box-shadow:none!important}
+
+.el:after,.hcard:after,.foe:after,.dl:after{display:none!important}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 
@@ -252,9 +258,9 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 :root{--cnr-tl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M1.5%2014V6.5Q1.5%201.5%206.5%201.5H14%27%20fill%3D%27none%27%20stroke%3D%27%23b98a3c%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M4%2014V7.5Q4%204%207.5%204H14%27%20fill%3D%27none%27%20stroke%3D%27%23f0d792%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%273%27%20cy%3D%273%27%20r%3D%271.5%27%20fill%3D%27%23b98a3c%27%2F%3E%3C%2Fsvg%3E");--cnr-tr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cg%20transform%3D%27translate%2816%200%29%20scale%28-1%201%29%27%3E%3Cpath%20d%3D%27M1.5%2014V6.5Q1.5%201.5%206.5%201.5H14%27%20fill%3D%27none%27%20stroke%3D%27%23b98a3c%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M4%2014V7.5Q4%204%207.5%204H14%27%20fill%3D%27none%27%20stroke%3D%27%23f0d792%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%273%27%20cy%3D%273%27%20r%3D%271.5%27%20fill%3D%27%23b98a3c%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--cnr-bl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cg%20transform%3D%27translate%280%2016%29%20scale%281%20-1%29%27%3E%3Cpath%20d%3D%27M1.5%2014V6.5Q1.5%201.5%206.5%201.5H14%27%20fill%3D%27none%27%20stroke%3D%27%23b98a3c%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M4%2014V7.5Q4%204%207.5%204H14%27%20fill%3D%27none%27%20stroke%3D%27%23f0d792%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%273%27%20cy%3D%273%27%20r%3D%271.5%27%20fill%3D%27%23b98a3c%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--cnr-br:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cg%20transform%3D%27translate%2816%2016%29%20scale%28-1%20-1%29%27%3E%3Cpath%20d%3D%27M1.5%2014V6.5Q1.5%201.5%206.5%201.5H14%27%20fill%3D%27none%27%20stroke%3D%27%23b98a3c%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M4%2014V7.5Q4%204%207.5%204H14%27%20fill%3D%27none%27%20stroke%3D%27%23f0d792%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%273%27%20cy%3D%273%27%20r%3D%271.5%27%20fill%3D%27%23b98a3c%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 .hcard,.foe,.beats,.dl{position:relative}
 .el:after,.hcard:after,.foe:after,.beats:after,.dl:after{content:'';position:absolute;inset:2px;border-radius:12px;pointer-events:none;background:var(--cnr-tl) left top/13px 13px no-repeat,var(--cnr-tr) right top/13px 13px no-repeat,var(--cnr-bl) left bottom/13px 13px no-repeat,var(--cnr-br) right bottom/13px 13px no-repeat}
-.hcard{border:2px solid #c9a25a;box-shadow:inset 0 0 0 1px #f3e3ba,0 2px 6px rgba(90,60,20,.12)}
-.el{box-shadow:inset 0 0 0 2px #f3e3ba,0 2px 8px rgba(90,60,20,.12),inset 0 0 0 3px rgba(201,162,90,.25)}
-.foe{box-shadow:inset 0 0 0 1px #fff6dc,0 2px 6px rgba(90,60,20,.14)}
+
+
+
 .morewrap{display:flex;justify-content:center;margin-top:26px}
 .fgrid-more{margin-top:10px}
 .fgrid-more[hidden]{display:none}
