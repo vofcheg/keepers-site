@@ -257,6 +257,14 @@ h1 em{background:linear-gradient(105deg,#e8b13a 35%,#ffe9a8 50%,#8a4d0a 65%);bac
 
 /* ---- заголовки разделов приподняты ---- */
 .sec{padding:46px 0 86px}
+
+/* ---- визуальные правки: лента, фон героев, блик ---- */
+.sechead .kicker{padding:0 70px 22px;align-items:center}
+.hcard{background-clip:padding-box}
+.btn-gold{overflow:visible;clip-path:inset(0)}
+.btn-gold:after{top:-24px;bottom:-24px}
+
+.hcard{border-image:url(assets/ui/card_frame.png) 110 70 130 70 / 14px 10px 16px 10px / 0 stretch;background-clip:padding-box}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 
